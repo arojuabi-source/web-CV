@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paulus Aroju Abi | </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+:root {
+            --bg-primary: #0a0a1a;
+            --bg-secondary: #0f0f2a;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --electric-blue: #2563eb;
+            --neon-cyan: #00f5ff;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --shadow-neon: 0 0 30px rgba(37, 99, 235, 0.4);
+            --shadow-cyan: 0 0 30px rgba(0, 245, 255, 0.4);
+            --gradient-blue-cyan: linear-gradient(135deg, var(--electric-blue), var(--neon-cyan));
+            --gradient-text: linear-gradient(135deg, var(--electric-blue) 0%, var(--neon-cyan) 50%, #3b82f6 100%);
+            --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+*::selection {
+            background: var(--gradient-blue-cyan);
+            color: white;
+        }
+
+body {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+        }
+
+body::before {
+            content: '';
+            position: none;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(37,99,235,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0,245,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(37,99,235,0.05) 0%, transparent 50%);
+            animation: gradientFlow 20s ease infinite;
+            z-index: -2;
+        }
+
+@keyframes gradientFlow {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+        }
+
+/* Animated Particles */
+#particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+/* Navbar */
+.navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            backdrop-filter: blur(25px);
+            background: var(--glass-bg);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+.nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+.logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+.nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+.nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+.nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--gradient-blue-cyan);
+            transition: width 0.3s ease;
+        }
+
+.nav-links a:hover::after {
+            width: 100%;
+        }
+
+.nav-links a:hover {
+            color: var(--neon-cyan);
+        }
+
+/* Hero Section */
+.hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 0 5%;
+        }
+
+.hero-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 4rem 3rem;
+            max-width: 800px;
+            box-shadow: var(--card-shadow), var(--shadow-neon);
+            animation: heroFloat 6s ease-in-out infinite;
+        }
+
+@keyframes heroFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+.profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            border: 4px solid transparent;
+            background: var(--gradient-blue-cyan);
+            padding: 4px;
+            box-shadow: var(--shadow-cyan);
+        }
+
+.profile-img img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+.hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+.typing-container {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            font-weight: 600;
+            color: var(--neon-cyan);
+            margin-bottom: 2.5rem;
+            min-height: 2em;
+            position: relative;
+        }
+
+.typing-container::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+
+@keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+.download-btn {
+            padding: 1.2rem 3rem;
+            background: var(--gradient-blue-cyan);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow-neon);
+            animation: pulse 2s infinite;
+            transition: all 0.3s ease;
+        }
+
+@keyframes pulse {
+            0% { box-shadow: var(--shadow-neon); }
+            50% { box-shadow: 0 0 40px rgba(37,99,235,0.6); }
+            100% { box-shadow: var(--shadow-neon); }
+        }
+
+.download-btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: var(--shadow-cyan);
+        }
+
+/* Sections */
+section {
+            padding: 120px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+.section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-align: center;
+            margin-bottom: 4rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+.section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-blue-cyan);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+/* About */
+.about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+/* Skills */
+.skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+.skill-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+.skill-item:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+            box-shadow: var(--shadow-cyan);
+            border-color: var(--neon-cyan);
+        }
+
+.skill-icon {
+            font-size: 3.5rem;
+            background: var(--gradient-blue-cyan);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+.skill-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+.progress-container {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+.skill-fill {
+            height: 100%;
+            background: var(--gradient-blue-cyan);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 2s ease;
+            position: relative;
+            box-shadow: inset 0 0 10px rgba(0,245,255,0.3);
+        }
+
+.skill-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+@keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+/* Timeline */
+.timeline {
+            max-width: 1000px;
+            margin: 4rem auto 0;
+            position: relative;
+        }
+
+.timeline::before {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background: var(--gradient-blue-cyan);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: var(--shadow-neon);
+        }
+
+.timeline-item {
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease;
+            position: relative;
+        }
+
+.timeline-item:nth-child(even) {
+            transform: translateX(50px);
+        }
+
+.timeline-item.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+.timeline-content {
+            width: 45%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem 2.5rem 2rem;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+.timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 55%;
+        }
+
+.timeline-item:nth-child(even) .timeline-content {
+            margin-left: 0;
+            margin-right: 55%;
+        }
+
+.timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--gradient-blue-cyan);
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 25px;
+            z-index: 1;
+            box-shadow: var(--shadow-cyan);
+            animation: dotPulse 2s infinite;
+        }
+
+@keyframes dotPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.2); }
+        }
+
+.timeline-date {
+            color: var(--neon-cyan);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+.timeline-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+/* Education */
+.education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+.education-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+.education-card:hover {
+            transform: translateY(-10px) rotateX(3deg);
+            box-shadow: var(--shadow-neon);
+        }
+
+.education-icon {
+            font-size: 4rem;
+            background: var(--gradient-blue-cyan);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+/* Footer */
+footer {
+            text-align: center;
+            padding: 5rem 5% 2rem;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--glass-border);
+        }
+
+.social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+.social-links a {
+            width: 60px;
+            height: 60px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+.social-links a:hover {
+            background: var(--gradient-blue-cyan);
+            transform: translateY(-8px) rotate(360deg);
+            box-shadow: var(--shadow-cyan);
+        }
+
+/* Responsive */
+@media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+                margin-right: 0 !important;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+@media (max-width: 480px) {
+            .hero-content {
+                padding: 2rem 1.5rem;
+                margin: 0 1rem;
+            }
+
+            section {
+                padding: 80px 3%;
+            }
+        }
+
+/* Video Grid */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.video-item {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1rem;
+    box-shadow: var(--card-shadow);
+}
+
+.video-item video {
+    width: 100%;
+    border-radius: 15px;
+}        
+    </style>
+</head>
+<body>
+   <audio id="myAudio">
+       <source src="suara web.mp3" type="audio/mpeg">
+       <source src="musik web.mp3" type="audio/mpeg">
+   </audio>
+    <!-- Particles Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Hallo Semuanya!!</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="profile-img">
+                <img src="oju.jpeg" alt="Paulus Aroju Abi">
+            </div>
+            <h1>Paulus Aroju Abi</h1>
+            <div class="typing-container" id="typing-text"></div>
+           
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <p>
+            Saya adalah pribadi yang disiplin, mudah beradaptasi,
+dan memiliki kemauan kuat untuk belajar hal baru.
+Walaupun belum memiliki pengalaman kerja, saya
+terbiasa menggunakan Microsoft Word, Excel,
+PowerPoint, serta CapCut untuk tugas dan proyek
+pribadi. Saya siap bekerja dengan baik secara mandiri
+maupun dalam tim, serta berkomitmen memberikan
+hasil yang maksimal.
+            </p>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+<section id="video">
+    <h2 class="section-title">My Videos</h2>
+    <div class="video-grid">
+        <div class="video-item">
+            <video class="auto-video" controls>
+                <source src="vidio.mp4"type="video/mp4">
+            </video>
+        </div>
+
+        <div class="video-item">
+            <video class="auto-video"controls>
+                <source src="Kelompok 3_Proyek_Final_Video.mov" type="video/mp4">
+            </video>
+        </div> 
+    </div>
+</section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+    <div class="skill-item" data-tilt>
+        <div class="skill-icon"><i class="fas fa-file-word"></i></div>
+        <div class="skill-name">Word</div>
+        <div class="progress-container">
+            <div class="skill-fill" data-width="95%"></div>
+        </div>
+    </div>
+
+    <div class="skill-item" data-tilt>
+        <div class="skill-icon"><i class="fas fa-file-excel"></i></div>
+        <div class="skill-name">Excel</div>
+        <div class="progress-container">
+            <div class="skill-fill" data-width="92%"></div>
+        </div>
+    </div>
+
+    <div class="skill-item" data-tilt>
+        <div class="skill-icon"><i class="fas fa-file-powerpoint"></i></div>
+        <div class="skill-name">Power Point</div>
+        <div class="progress-container">
+            <div class="skill-fill" data-width="90%"></div>
+        </div>
+    </div>
+
+    <div class="skill-item" data-tilt>
+        <div class="skill-icon"><i class="fas fa-video"></i></div>
+        <div class="skill-name">CapCut</div>
+        <div class="progress-container">
+            <div class="skill-fill" data-width="88%"></div>
+        </div>
+    </div>
+
+    <div class="skill-item" data-tilt>
+        <div class="skill-icon"><i class="fas fa-paint-brush"></i></div>
+        <div class="skill-name">UI/UX Design</div>
+        <div class="progress-container">
+            <div class="skill-fill" data-width="92%"></div>
+        </div>
+    </div>
+</div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2024 - Present</div>
+                    <h3 class="timeline-title">Information System Student</h3>
+                    <h4>TechNova Solutions</h4>
+                    <p>Mengembangkan aplikasi web fullstack dengan React, Node.js, dan berbagai teknologi modern. Memimpin tim UI/UX untuk proyek enterprise.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2023 - 2024</div>
+                    <h3 class="timeline-title">Lead UI/UX Designer</h3>
+                    <h4>Figma Professional Project</h4>
+                    <p>Merancang high-fidelity wireframes dan prototipe interaktif yang berfokus pada user-centric design. Mengembangkan sistem desain yang konsisten.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2023</div>
+                    <h3 class="timeline-title">Fullstack Developer (Booking System)</h3>
+                    <h4>Futsal Arena Management</h4>
+                    <p>Membangun sistem pemesanan lapangan futsal berbasis web menggunakan VS Code. Mengimplementasikan fitur real-time booking dan manajemen jadwal.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2022 - 2023</div>
+                    <h3 class="timeline-title">Backend Developer (Attendance System)</h3>
+                    <h4>Class Presence Application</h4>
+                    <p>Mengembangkan aplikasi presensi kelas digital untuk otomatisasi pendataan kehadiran dan pembuatan laporan absensi otomatis.</p>
+                </div>
+            </div>
+    </section>
+
+   <!-- Education (part of Experience section, simple cards) -->
+<div class="education-grid">
+    <div class="education-card">
+        <div class="education-icon">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h3>Bachelor of Computer Science</h3>
+        <p>Sekolah Tinggi Ilmu Komputer</p>
+        <span class="timeline-date">2024 - Present</span>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="social-links">
+        <a href="https://github.com/arojuabi-source" target="_blank">
+            <i class="fab fa-github"></i>
+        </a>
+        <a href="https://www.instagram.com/d_araujo26/?hl=en" target="_blank">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/aroju-abi-388954398" target="_blank">
+            <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="https://wa.me/6281236096126" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://www.tiktok.com/" target="_blank">
+            <i class="fab fa-tiktok"></i>
+        </a> 
+    </div>
+
+    <div style="margin-top: 1.5rem; font-size: 0.95rem; color: #cbd5e1;">
+        <p>&copy; 2024 <strong style="color:#00f5ff;">Paulus Aroju Abi</strong></p>
+        <p style="margin-top:5px;">Made with futuristic vibes 🚀 | Keep Learning & Growing</p>
+    </div>
+</footer>
+
+    <script>
+        // Enhanced Particles
+        function initParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particlesArray = [];
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 1;
+                    this.speedX = Math.random() * 0.5 - 0.25;
+                    this.speedY = Math.random() * 0.5 - 0.25;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.size > 0.2) this.size -= 0.01;
+                    if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+                    if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+                }
+                draw() {
+                    ctx.fillStyle = 'rgba(37, 99, 235, 0.3)';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            function handleParticles() {
+                for (let i = 0; i < particlesArray.length; i++) {
+                    particlesArray[i].update();
+                    particlesArray[i].draw();
+                    if (particlesArray[i].size <= 0.2) {
+                        particlesArray.splice(i, 1);
+                        i--;
+                    }
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                if (particlesArray.length < 100) {
+                    particlesArray.push(new Particle());
+                }
+                handleParticles();
+                requestAnimationFrame(animate);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+
+        // Typing Animation
+        const typingText = document.getElementById('typing-text');
+        const professions = ['Fullstack Developer', 'UI/UX Designer', 'Tech Enthusiast'];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeWriter() {
+            const currentText = professions[textIndex];
+            if (isDeleting) {
+                typingText.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingText.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % professions.length;
+                typeSpeed = 500;
+            }
+            setTimeout(typeWriter, typeSpeed);
+        }
+        typeWriter();
+
+        // Scroll Animations & Progress Bars
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+
+                    // Skills progress
+                    if (entry.target.querySelector('.skill-fill')) {
+                        const fills = entry.target.querySelectorAll('.skill-fill');
+                        fills.forEach((fill, i) => {
+                            setTimeout(() => {
+                                fill.style.width = fill.dataset.width;
+                            }, i * 150);
+                        });
+                    }
+
+                    // Timeline stagger
+                    if (entry.target.classList.contains('timeline-item')) {
+                        setTimeout(() => {
+                            entry.target.classList.add('show');
+                        }, index * 200);
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => observer.observe(section));
+        document.querySelectorAll('.timeline-item, .skill-item').forEach(item => observer.observe(item));
+
+        // Tilt Effect (Vanilla)
+        document.querySelectorAll('[data-tilt]').forEach(el => {
+            el.addEventListener('mousemove', (e) => {
+                const rect = el.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(10, 10, 26, 0.95)';
+                navbar.style.padding = '1rem 5%';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.05)';
+                navbar.style.padding = '1.5rem 5%';
+            }
+        });
+
+        // PDF Download with jsPDF
+        function downloadCV() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Styling
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(24);
+            doc.setTextColor(37, 99, 235);
+            doc.text('Paulus Aroju Abi', 105, 30, { align: 'center' });
+
+            doc.setFontSize(14);
+            doc.setTextColor(128, 189, 255);
+            doc.text('Fullstack Developer | UI/UX Designer | Tech Enthusiast', 105, 45, { align: 'center' });
+
+            // Sections
+            doc.setFontSize(18);
+            doc.setTextColor(0, 0, 0);
+            doc.text('Skills', 20, 70);
+            doc.setFontSize(12);
+            const skills = [
+                'HTML5: 95%', 'CSS3: 92%', 'JavaScript: 90%',
+                'React: 88%', 'Node.js: 85%', 'UI/UX: 92%', 'Git: 90%'
+            ];
+            skills.forEach((skill, i) => {
+                doc.text(skill, 20, 85 + i * 6);
+            });
+
+            doc.setFontSize(18);
+            doc.text('Experience', 20, 130);
+            doc.setFontSize(12);
+            const experience = [
+                'Fullstack Developer @ TechNova (2022-Present)',
+                'UI/UX Freelance (2021-2022)',
+                'Frontend @ StartupX (2020-2021)',
+                'Intern @ UniLab (2019)'
+            ];
+            experience.forEach((exp, i) => {
+                doc.text(exp, 20, 145 + i * 6);
+            });
+
+            doc.save('Paulus-Aroju-Abi-CV.pdf');
+        }
+
+        // Init
+        window.addEventListener('load', () => {
+            initParticles();
+        });
+        window.addEventListener("load", () => {
+            const audio = document.getElementById("myAudio");
+
+            audio.play().catch(() => {
+                document.body.addEventListener("click", () => {
+                    audio.play();
+                }, {once: true });
+            }); 
+        });
+        function toggleAudio() {
+           const audio = document.getElementById("myAudio");
+           audio.muted = !audio.muted; 
+        }
+
+document.getElementById("profil").addEventListener("click", function() {
+    document.getElementById("myAudio").play();
+});
+
+</script>
+</body>
+</html>
+
